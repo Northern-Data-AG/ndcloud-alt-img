@@ -244,9 +244,9 @@ chmod 644 /etc/apparmor.d/usr.sbin.libvirtd
 # debian trixie comes with listen_tls enabled by default.
 # This fails as it is looking for an unexistent CA under `/etc/pki/CA/cacert.pem`
 sed -i 's/^#\?\s*listen_tls\s*=.*/listen_tls = 0/' /etc/libvirt/libvirtd.conf
-systemctl disable --now libvirtd-tls.socket
+systemctl disable libvirtd-tls.socket
 systemctl mask libvirtd-tls.socket
 
 # Clamp down also the tcp socket if we are not using it
-systemctl disable --now libvirtd-tcp.socket
+systemctl disable libvirtd-tcp.socket
 systemctl mask libvirtd-tcp.socket
