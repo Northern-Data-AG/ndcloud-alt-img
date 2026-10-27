@@ -56,7 +56,7 @@ for d in cloudinit hdds isos; do
   mkdir -p /var/lib/libvirt/images/${d}
   chmod 711 /var/lib/libvirt/images/${d} # prev 744
   # libvirt.sock is not available. Start it
-  virsh pool-define-as ${d} dir --target /var/lib/libvirt/images/${d}/${d}.xml
+  virsh pool-define-as ${d} dir --target /var/lib/libvirt/images/${d}
   virsh pool-autostart ${d}
 done
 kill $(pgrep libvirtd)
