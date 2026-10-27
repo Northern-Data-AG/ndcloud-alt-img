@@ -6,6 +6,13 @@ set -eu
 
 cd "$DST"
 
+# Install and configure irqbalance
+# Hardware interrupt distribution over cores with Arch awareness
+apt clean
+apt update
+
+# install minimum required finaries
+apt-get install -y jq
 
 # Configure timezone - global standard
 ln -sf /usr/share/zoneinfo/UTC /etc/localtime
@@ -62,11 +69,6 @@ cat > /etc/iproute2/rt_protos.d/nd-netagent.conf <<'EOF'
 EOF
 chmod 444 /etc/iproute2/rt_protos.d/nd-netagent.conf
 
-
-# Install and configure irqbalance
-# Hardware interrupt distribution over cores with Arch awareness
-apt clean
-apt update
 
 apt install -y irqbalance
 systemctl enable irqbalance
