@@ -6,8 +6,8 @@ set -eu
 set -x
 
 # vars
-CONTAINER_REGISTRY="docker.io"
-NGINX_REPO_PATH="${CONTAINER_REGISTRY}/library"
+CONTAINER_REGISTRY="harbor.tyr.taigacloud.tech"
+NGINX_REPO_PATH="${CONTAINER_REGISTRY}/taiga"
 NGINX_CONTAINER_TAG="1.27.1"
 # NOTE: THIS IS MEH, need to configure to pull from our repo
 # REPO mirror should allow to use cached mirrors, available for all
